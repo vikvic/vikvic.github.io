@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Top Down Mania — Victor Chua</title>
-<meta name="description" content="Games, prototypes and interactive web work by Victor Chua. Software engineer; game dev, UI/UX and front-end.">
+<title>Victor Chua — Spatial Computing &amp; Game Engineering</title>
+<meta name="description" content="Victor Chua — software engineer working across spatial computing and games. Real-time graphics, shaders, computer vision, agentic tooling and deterministic test harnesses.">
 <meta name="author" content="Victor Chua">
 
 <!-- Social preview. Replace the og:url / og:image values once your domain is live. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Top Down Mania — Victor Chua">
-<meta property="og:description" content="Games, prototypes and interactive web work. Software engineer; game dev, UI/UX and front-end.">
+<meta property="og:title" content="Victor Chua — Spatial Computing &amp; Game Engineering">
+<meta property="og:description" content="Software engineer across spatial computing and games. Real-time graphics, shaders, computer vision, agentic tooling and deterministic test harnesses.">
 <meta property="og:url" content="https://vikvic.github.io/">
 <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtLsDhqd1psnamC3lXm2oa5dKsZ_K0G8scnB_Uu4eDDEzMXE80OLHn6N0HT4Ra2o4vPXnMYXi79C_QtiYXsoHpNjKtmmx1CmrVB_JsWG7cC3NXSnLxN-suq2cxnnij_KU4_BjLHFLDQXU/w625-h305/Impulse_FeatureGraphic.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,18 +23,22 @@
 
 <header class="site-head">
   <div class="wrap">
-    <h1 class="wordmark">Top<span class="dim">·</span>Down<span class="mark">·</span>Mania</h1>
-    <p class="tagline">[ Software Engineer ]<span>&nbsp;·&nbsp;</span>[ Tech ]<span>&nbsp;·&nbsp;</span>[ UI/UX ]<span>&nbsp;·&nbsp;</span>[ Game Dev / Design ]</p>
+    <h1 class="wordmark">Victor<span class="mark">·</span>Chua</h1>
+    <p class="tagline">[ Spatial Computing ]<span>&nbsp;·&nbsp;</span>[ Real-time Graphics ]<span>&nbsp;·&nbsp;</span>[ Game Engineering ]<span>&nbsp;·&nbsp;</span>[ Agentic Tooling ]</p>
     <p class="intro">
-      This is the archive of things I've built: shipped games, game-jam experiments, academic research projects and interactive
-      web work.
+      Software engineer working a <strong>hybrid of spatial computing and games</strong> — XR runtimes, shaders and stereo
+      rendering on one side; engines, simulation and tooling on the other. The two keep turning out to be the same
+      discipline: real-time systems that have to hold a frame budget while the world changes underneath them.
+      Below is the public half of that work, hardest problems first.
     </p>
     <ul class="head-links">
       <li><a href="#work">Selected Work</a></li>
+      <li><a href="#commissioned">Commissioned</a></li>
       <li><a href="#games">Games</a></li>
       <li><a href="#prototypes">Prototypes</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="https://github.com/vikvic" rel="noopener">GitHub ↗</a></li>
       <li><a href="https://www.linkedin.com/in/victor-chua/" rel="noopener">LinkedIn ↗</a></li>
     </ul>
   </div>
@@ -46,38 +50,35 @@
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Selected Work</h2><span class="rule"></span><span class="count">03</span>
+      <h2>Selected Work</h2><span class="rule"></span><span class="count">04</span>
     </div>
-    <p class="sec-note">Recent builds and commissioned projects — interactive web experiences, playable in the browser.</p>
+    <p class="sec-note">
+      Ordered by how hard the problem was, not by date. The first one you can judge in ten seconds;
+      the rest reward reading the notes.
+    </p>
 
     <div class="grid featured">
 
       <article class="card" id="anomaly-gallery">
-        <div class="shot art" aria-hidden="true">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img">
-            <title>Anomaly Gallery</title>
-            <rect x="34" y="26" width="118" height="128" fill="none" stroke="#2b323c" stroke-width="2"/>
-            <rect x="42" y="34" width="102" height="112" fill="#12161c"/>
-            <rect x="168" y="26" width="118" height="128" fill="none" stroke="#2b323c" stroke-width="2"/>
-            <rect x="176" y="34" width="102" height="112" fill="#12161c"/>
-            <circle cx="93" cy="82" r="21" fill="#191e26"/>
-            <ellipse cx="227" cy="82" rx="27" ry="16" fill="#1d222b" stroke="#ff6b35" stroke-width="1.5"/>
-            <circle class="pupil" cx="227" cy="82" r="8" fill="#ff6b35"/>
-            <circle cx="229.5" cy="79" r="2.5" fill="#0b0d10"/>
-            <path d="M72 122 q21 -14 42 0" fill="none" stroke="#242a33" stroke-width="2"/>
-            <path d="M206 122 q21 -14 42 0" fill="none" stroke="#242a33" stroke-width="2"/>
-            <text x="160" y="170" text-anchor="middle" fill="#6c7681"
-                  font-family="ui-monospace, monospace" font-size="9" letter-spacing="2">FIND THE ANOMALY</text>
-          </svg>
+        <div class="shot">
+          <img loading="lazy" src="images/anomaly-gallery.png"
+               alt="Anomaly Gallery mid-round — a seated portrait in a fur-lined coat with a human eye grafted onto his red tunic, timer at 12 seconds">
         </div>
         <div class="card-body">
           <h3>Anomaly Gallery</h3>
-          <p class="meta"><span class="year">2026</span><span>Web · Canvas / JS</span><span>Playable</span></p>
+          <p class="meta"><span class="year">2026</span><span>Applied CV · 3D Warps · Canvas</span><span>Playable</span></p>
           <p class="desc">
             Find what shouldn't be there, in paintings that have been quietly altered. Five public-domain
             works are hung one at a time, thirty seconds each, and every one carries a single anomaly —
             a human eye grafted onto fruit, a mouth where no mouth belongs, a face warped past where a
             face can go.
+          </p>
+          <p class="desc">
+            Underneath it is <em>geometry work on flat images</em>: 478-point face landmark meshes, head
+            yaw estimated from landmark asymmetry, spherical warps that curve a grafted eye around a
+            piece of fruit, and luminance-gradient compositing so the graft obeys the painting's own
+            lighting. The same reasoning I use on a headset — surface, normal, light direction — applied
+            to a canvas with no depth buffer to help.
           </p>
           <details class="notes">
             <summary>How it works</summary>
@@ -103,13 +104,175 @@
         </div>
       </article>
 
+      <article class="card" id="playtest-crew">
+        <div class="shot art" aria-hidden="true">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img">
+            <title>playtest-crew</title>
+            <g stroke="#2b323c" stroke-width="1.5" fill="none">
+              <rect x="26" y="40" width="58" height="58" rx="3"/>
+              <rect x="131" y="40" width="58" height="58" rx="3"/>
+              <rect x="236" y="40" width="58" height="58" rx="3"/>
+            </g>
+            <g fill="#ff6b35" opacity="0.85">
+              <rect x="38" y="52" width="16" height="16" rx="2"/>
+              <rect x="56" y="70" width="16" height="16" rx="2"/>
+              <rect x="143" y="52" width="16" height="16" rx="2"/>
+              <rect x="161" y="70" width="16" height="16" rx="2"/>
+              <rect x="248" y="52" width="16" height="16" rx="2"/>
+              <rect x="266" y="70" width="16" height="16" rx="2"/>
+            </g>
+            <g stroke="#ff6b35" stroke-width="1.5" fill="none" opacity="0.6">
+              <path d="M90 69 h35"/><path d="M118 63 l7 6 -7 6"/>
+              <path d="M195 69 h35"/><path d="M223 63 l7 6 -7 6"/>
+            </g>
+            <text x="160" y="124" text-anchor="middle" fill="#8b949e"
+                  font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">preStateHash → dispatch → hash</text>
+            <text x="160" y="150" text-anchor="middle" fill="#ff6b35"
+                  font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">REPRODUCES 3 / 3</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>playtest-crew</h3>
+          <p class="meta"><span class="year">2026</span><span>TypeScript · Playwright · CDP</span><span>Determinism</span></p>
+          <p class="desc">
+            An automated playtesting harness for browser games. An LLM agent plays inside real Chromium,
+            oracles watch for console errors, broken invariants and hangs, and every finding ships with a
+            <em>replayable input trace</em> — a bug report you can re-run and watch reproduce, three times
+            out of three.
+          </p>
+          <details class="notes">
+            <summary>The hard part</summary>
+            <p>A run only ever produces <em>candidates</em>. To become a finding, the cut trace has to be
+            replayed three times and refire the same oracle within ±3 actions of the original — anything
+            less is recorded as a flake, with evidence kept. That one rule is what the whole architecture
+            exists to serve.</p>
+            <p>Determinism is enforced in layers: a seeded Mulberry32 PRNG injected via
+            <code>addInitScript</code> before any game script runs; state hashed to SHA-256 over canonical
+            JSON with floats banned; and — the load-bearing choice — recording and replay funnel through a
+            <em>single executor</em>, so they are physically the same code path rather than two
+            implementations hoping to agree. Each trace line records "the world looked exactly like
+            <em>this</em> when I did <em>that</em>", so the first hash mismatch pinpoints the action where
+            determinism broke.</p>
+            <p>Traces carry an adapter version, and replay refuses an incompatible one rather than
+            reporting a false game bug. Measured: the LLM explorer reached 83 distinct states against the
+            seeded random walker's 62 on the same budget (+34%), mostly by not wasting moves on no-ops.
+            Comparing local models on one seed, <code>qwen2.5:7b-instruct</code> hit 57/60 distinct states
+            against <code>llama3.2</code>'s 51/60, at roughly 1.25× per-call latency.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/playtest-crew" rel="noopener">Source ↗</a>
+            <a href="https://github.com/vikvic/playtest-crew/blob/master/docs/buildlog/2026-07-20-four-weekends.md" rel="noopener">Build log ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="prototype-factory">
+        <div class="shot art" aria-hidden="true">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img">
+            <title>Prototype Arcade</title>
+            <g stroke="#2b323c" stroke-width="1.5" fill="#12161c">
+              <rect x="22" y="62" width="46" height="34" rx="3"/>
+              <rect x="137" y="40" width="46" height="34" rx="3"/>
+              <rect x="137" y="84" width="46" height="34" rx="3"/>
+              <rect x="252" y="62" width="46" height="34" rx="3"/>
+            </g>
+            <g stroke="#ff6b35" stroke-width="1.5" fill="none" opacity="0.55">
+              <path d="M68 79 q34 0 34 -22 h35"/>
+              <path d="M68 79 q34 0 34 22 h35"/>
+              <path d="M183 57 q34 0 34 22 h35"/>
+              <path d="M183 101 q34 0 34 -22 h35"/>
+            </g>
+            <text x="45" y="83" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, monospace" font-size="8">IDEA</text>
+            <text x="160" y="61" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, monospace" font-size="8">JOB</text>
+            <text x="160" y="105" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, monospace" font-size="8">JOB</text>
+            <text x="275" y="83" text-anchor="middle" fill="#ff6b35" font-family="ui-monospace, monospace" font-size="8">PLAY</text>
+            <text x="160" y="150" text-anchor="middle" fill="#6c7681"
+                  font-family="ui-monospace, monospace" font-size="9" letter-spacing="2">11 PROTOTYPES LIVE</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Prototype Arcade <span style="color:var(--text-mute);font-weight:400">/ game-prototype-factory</span></h3>
+          <p class="meta"><span class="year">2026</span><span>Python · SQLite · TypeScript</span><span>Active</span></p>
+          <p class="desc">
+            Markdown idea in, playable web game out. A local Python orchestrator hands each idea to a fresh
+            coding-agent process in its own Git project, builds it, and publishes the ones worth keeping to
+            a gallery. Eleven prototypes are live and playable right now — 2D canvas and Three.js both.
+          </p>
+          <details class="notes">
+            <summary>What makes it more than a wrapper</summary>
+            <p>The interesting half is everything that isn't the model call. An eight-state job machine over
+            SQLite; immutable intake snapshots so editing an idea creates a new revision and supersedes the
+            old queued one rather than mutating work in flight; an OS-level worker lock; and crash recovery
+            that <em>refuses</em> to proceed if a recorded child PID is still alive, treating PID reuse
+            conservatively instead of killing something unrelated.</p>
+            <p>Process supervision is platform-specific on purpose: Windows uses kernel job objects with
+            kill-on-close so descendants die even if the worker crashes first, while Unix uses process
+            groups, where a hard crash can orphan a group — so recovery declines to silently duplicate it.
+            Export is allowlisted and rejects junctions, symlinks and any resolved path outside the source
+            tree.</p>
+            <p>The agent runs read/write-restricted with no resumed session, and the orchestrator — not the
+            agent — runs installs and production builds. Builds only ever verify that a thing compiles.
+            Whether the game is any good stays a human playtest, which is why the gallery labels unplayed
+            entries honestly rather than calling them finished.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://vikvic.github.io/game-prototype-factory/" rel="noopener">Play the arcade ↗</a>
+            <a href="https://github.com/vikvic/game-prototype-factory" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="consistent-unit-price">
+        <div class="shot">
+          <img loading="lazy" src="images/unit-price.png"
+               alt="Before and after on a Walmart listing: the retailer's own 18.3 ¢/oz label, rewritten as $2.93/lb to match the rest of the shelf">
+        </div>
+        <div class="card-body">
+          <h3>Consistent Unit Price</h3>
+          <p class="meta"><span class="year">2026</span><span>TypeScript · Chrome / Firefox</span><span>Extension</span></p>
+          <p class="desc">
+            A browser extension that rewrites weight-based unit prices into one consistent format, so a
+            shelf where most items read <code>$/lb</code> and one reads <code>18.3 ¢/oz</code> becomes
+            comparable at a glance — converted values get the same enlarged styling as ones that already
+            matched. Amazon and Walmart have dedicated readers; both build for Chrome and Firefox.
+          </p>
+          <details class="notes">
+            <summary>Where the difficulty actually is</summary>
+            <p>Not the arithmetic — the refusals. It converts the monetary denomination only when the
+            major/minor relationship is known and never performs foreign-exchange conversion, preserves
+            localized decimal formatting only when it can be read safely, and skips ambiguous numbers,
+            ranges, mixed currencies and malformed labels rather than guessing. Volume measures, per-item
+            prices and anything without an explicit weight denominator are left alone by design.</p>
+            <p>Site access is per-retailer and opt-in from the popup; switching a site off actually revokes
+            the browser permission. No server, no analytics, no account, nothing transmitted.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/consistent-unit-price" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMISSIONED ============ -->
+<section id="commissioned">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Commissioned</h2><span class="rule"></span><span class="count">01</span>
+    </div>
+    <p class="sec-note">Client work — interactive web experiences built for live events.</p>
+
+    <div class="grid featured">
+
       <article class="card" id="interactive-webview">
         <div class="shot">
           <img loading="lazy" alt="Interactive Webview 2.0 — isometric browser-based event space"
                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTywrLKnftkuK5UK1tDRiHX5GFR8LbqT71JwRUuM5yxXr_B8BhLVj3fq_q5dVkHgtFtBdiKRASQ2OfeqwpL9J7nJO-8UaG2I3jbYfhW89XbDebK8DaikOV2y0cL570Vaklg48oDzBvj1g/w640-h328/SShot+18.jpg">
         </div>
         <div class="card-body">
-          <h3>Interactive Webview 2.0</h3>
+          <h3>Ayo! Passport to Play <span style="color:var(--text-mute);font-weight:400">/ Interactive Webview 2.0</span></h3>
           <p class="meta"><span class="year">2021</span><span>Web · Interactive</span><span>Commissioned</span></p>
           <p class="desc">
             Browser-based interactive experiences for virtual events — explorable spaces with the full
@@ -124,29 +287,6 @@
           <div class="links">
             <a class="primary" href="https://master.d1sctelaiuie5b.amplifyapp.com/" rel="noopener">Live demo ↗</a>
             <a href="https://www.youtube.com/watch?v=AGA0Tbw6qqQ" rel="noopener">Video ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" id="national-day-party">
-        <div class="shot">
-          <img loading="lazy" alt="National Day Ground-up Party 2020 — virtual game interface"
-               src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRNLDQIouFG73NKDr8qi_8PntlBShjHxOQmWzW2ZZBbNaSyoefR4W2GsmUDmqk9KiJpyjd13Zw-1Z-_yFYIdwSP3Tz4UemBh-UBRNLI0jKVid8NZKHG6Lr-2WdORUAQCZOGt_vRA3JYXM/w500-h248/Screen+Shot+2020-09-12+at+2.45.09+PM.png">
-        </div>
-        <div class="card-body">
-          <h3>National Day Ground-up Party 2020</h3>
-          <p class="meta"><span class="year">2020</span><span>Web · Virtual Event</span><span>Commissioned</span></p>
-          <p class="desc">
-            A virtual game interface for a grassroots National Day party — a way to celebrate together
-            when meeting in person wasn't an option. The event was organised ground-up by people across
-            education, art and social spaces; I'd worked with the lead organiser before and jumped aboard.
-          </p>
-          <details class="notes">
-            <summary>Credits</summary>
-            <p>Copyright art @RENAESENSE.</p>
-          </details>
-          <div class="links">
-            <a class="primary" href="https://nationaldayparty.com/#about" rel="noopener">Project site ↗</a>
           </div>
         </div>
       </article>
@@ -253,7 +393,8 @@
           <p class="meta"><span class="year">2015</span><span>Windows</span><span>Academic · Team</span></p>
           <p class="desc">
             Futuristic hovercraft racer with procedurally generated tracks. A tribute to WipEout and
-            roguelikes — the track is never the same twice, with adaptive difficulty.
+            roguelikes — the track is never the same twice, with adaptive difficulty. My first real
+            <em>spatial systems</em> problem: generating 3D geometry that has to stay drivable.
           </p>
           <details class="notes">
             <summary>Post-mortem</summary>
@@ -261,6 +402,10 @@
             for. Combining roguelike track and world generation with hovercraft physics, we settled on an
             oct-tree approach to assembling track pieces, varying banking, width and pitch to tune
             difficulty and game feel.</p>
+            <p>Looking back, this was the first time I had to reason about a generated 3D world the way
+            you do on a headset — spatial partitioning, surface orientation under a moving frame of
+            reference, and the constraint that whatever you assemble has to be physically traversable, not
+            merely renderable.</p>
           </details>
           <div class="links">
             <a href="https://drive.google.com/file/d/0B6tb_dEz7WYUdFRPczdySkxOVE0/view?usp=sharing" rel="noopener">Windows ↗</a>
@@ -359,9 +504,13 @@
             analyses players through abstract metaphor. Beyond doing it in Boston, at MIT no less, the
             value was working in a specialised team where everyone held a defined role. As the programmer
             it gave me a chance to lead on the engineering side and build designer tools too.</p>
+            <p><em>Still playable, with a caveat.</em> It was built in Flash, which no browser supports
+            any more — MIT now serves it emulated through Ruffle. Expect a long load, and the sound
+            doesn't work properly.</p>
           </details>
           <div class="links">
-            <a class="primary" href="http://gambit.mit.edu/loadgame/summer2012/movmote_play.php" rel="noopener">Play in browser ↗</a>
+            <a class="primary" href="http://gambit.mit.edu/loadgame/summer2012/movmote_play.php" rel="noopener">Play (Ruffle) ↗</a>
+            <a href="https://gambit.mit.edu/loadgame/movmote.php" rel="noopener">MIT project page ↗</a>
             <a href="https://drive.google.com/file/d/0B6tb_dEz7WYUNkUzcXNQaE9DVGs/view?usp=sharing" rel="noopener">SWF ↗</a>
           </div>
         </div>
@@ -535,17 +684,26 @@
     <div class="about-grid">
       <div>
         <p>
-          I'm Victor Chua. I spent my early years making games — jams, academic projects, a research
-          stint at MIT-GAMBIT, and one shipped mobile title — and I now work in tech as a software
-          engineer, across front-end, UI/UX and interactive web.
+          I'm Victor Chua, and I work a deliberately hybrid patch: <strong>spatial computing and game
+          engineering</strong>. Day to day that means XR — spatial SDKs, shaders and stereo rendering,
+          media playback inside a 3D scene graph, passthrough mixed-reality surfaces, and the awkward
+          lifecycle problems that only show up once something is running on a headset at frame rate.
         </p>
         <p>
-          The through-line is the same either way: build the smallest thing that proves the idea, ship it,
-          write down what broke. Most of the post-mortems on this page are notes to my past self.
+          The games half isn't a previous life. It's where the instincts came from: jams, academic
+          projects, a research stint at MIT-GAMBIT, a shipped mobile title, and a long stretch of Unity,
+          C# and GLSL. Both halves are the same discipline wearing different clothes — real-time systems
+          under a frame budget, where being approximately right at the wrong moment reads as a bug.
         </p>
         <p>
-          I still take on interactive web experiences for events. If that's something you need, drop me
-          a message.
+          Most of my spatial work belongs to an employer and isn't linkable, so the projects above are the
+          public half — the applied computer vision, the deterministic harnesses, the tooling. The
+          through-line across all of it: build the smallest thing that proves the idea, measure it, and
+          write down what broke. Many of the notes on this page are addressed to my past self.
+        </p>
+        <p>
+          Open to conversations about spatial computing and real-time graphics work. Easiest reached
+          via LinkedIn.
         </p>
       </div>
 
@@ -556,7 +714,7 @@
           <li><a href="https://www.linkedin.com/in/victor-chua/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://vicmugen.itch.io/" rel="noopener">itch.io</a></li>
           <li><a href="https://codepen.io/vcvcvc" rel="noopener">CodePen</a></li>
-          <li><a href="http://ludumdare.com/compo/author/infin8/" rel="noopener">Ludum Dare archive</a></li>
+          <li><a href="https://web.archive.org/web/*/http://ludumdare.com/compo/author/infin8/" rel="noopener">Ludum Dare entries (archived)</a></li>
           <li><a href="https://topdownmania.blogspot.com/" rel="noopener">Original blog (Blogger)</a></li>
         </ul>
       </aside>

@@ -16,3 +16,6 @@ desktop.ini
 # GitHub Pages would otherwise serve these at /README.md and /DEPLOY.md
 /README.md
 /DEPLOY.md
+localize-images.ps1
+capture-screenshots.ps1
+index.html.bak
