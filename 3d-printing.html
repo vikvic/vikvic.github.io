@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Printing — Victor Chua</title>
+<meta name="description" content="Parametric, support-free 3D-printable designs by Victor Chua. Every part is a Python script: change a number, re-run, get a new STL.">
+<meta name="author" content="Victor Chua">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Printing — Victor Chua">
+<meta property="og:description" content="Parametric, support-free 3D-printable designs. Every part is a Python script.">
+<meta property="og:url" content="https://vikvic.github.io/3d-printing.html">
+<meta property="og:image" content="https://vikvic.github.io/images/3d-prints/tesla-model3-rear-bin.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vikvic.github.io/3d-printing.html">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff6b35'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff6b35' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* page-only additions; everything else comes from styles.css */
+  .wordmark a { color: inherit; }
+  .wordmark a:hover { color: var(--accent); }
+  .protos span.name { font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .protos code { font-family: var(--mono); font-size: 13px; color: var(--text); background: var(--bg-sink);
+                 border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <h1 class="wordmark"><a href="./" style="text-decoration:none">Victor<span class="mark">·</span>Chua</a> <span class="dim">/ 3D</span></h1>
+    <p class="tagline">[ Parametric CAD ]<span>&nbsp;·&nbsp;</span>[ FDM Printing ]<span>&nbsp;·&nbsp;</span>[ Python · manifold3d ]</p>
+    <p class="intro">
+      Household parts I designed and print on a Bambu Lab P2S and A1 mini. None of them are drawn in a
+      CAD program: <strong>every part is a Python script</strong>. The numbers that matter (bag depth,
+      arm width, pole size) sit at the top, so a different sofa or a different ball is one edit and a
+      re-run away. They all print <strong>without supports</strong>, which shapes most of the geometry
+      decisions in the notes below.
+    </p>
+    <ul class="head-links">
+      <li><a href="./">← Home</a></li>
+      <li><a href="#designs">Designs</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints" rel="noopener">Source ↗</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ DESIGNS ============ -->
+<section id="designs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Designs</h2><span class="rule"></span><span class="count">10</span>
+    </div>
+    <p class="sec-note">
+      Images are renders straight from each script; print photos are being added. Each "Source &amp; history"
+      link has the script and a README covering how the design evolved, including the versions that didn't work.
+    </p>
+
+    <div class="grid">
+
+      <article class="card" id="butterfly-squeegee">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/butterfly-squeegee.webp" alt="Render of the butterfly squeegee, open: two handle halves joined at the top and a long blade across the bottom"></div>
+        <div class="card-body">
+          <h3>Butterfly Folding Squeegee</h3>
+          <p class="meta"><span class="year">2026</span><span>P2S</span><span>PLA + TPU</span><span>15 parts</span></p>
+          <p class="desc">A squeegee that folds like a butterfly knife. Two handle halves pivot apart, each blade wing
+          flips <em>270°</em> into its half, and the halves close over them, so the rubber edge is fully enclosed when stowed.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>Splitting the blade creates two problems: a seam that streaks, and wiping pressure pushing the wings the same way they fold.
+            Stop shoulders take the wiping load off the pins, and the closed halves squeeze the two TPU ends together.</p>
+            <p>Turning 270° instead of 90° is what hides the edge: the wing goes the long way round and enters its half from the inside.
+            Also exported as a STEP assembly for editing in conventional CAD.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/butterfly-squeegee" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="yoga-ball-ring">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/yoga-ball-ring.webp" alt="Render of a low four-segment ring with a sloped outer face"></div>
+        <div class="card-body">
+          <h3>Yoga Ball Stability Ring</h3>
+          <p class="meta"><span class="year">2026</span><span>P2S</span><span>PETG</span><span>4 segments · ~750 g</span></p>
+          <p class="desc">Keeps a 55 cm exercise ball from rolling while you sit or bounce. The ball still rests on the floor,
+          so the floor carries the bounce and the ring only has to resist rolling.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>The profile went solid (~1.4 kg) → hollow symmetric triangle → <em>leaning</em> triangle: a vertical inner wall,
+            with the outer leg (53.4°) lined up with the ball's contact force. That roughly halved the PETG.</p>
+            <p>Four dovetailed segments fit a 256 mm bed. Pockets underneath take 3/4" anti-slip pads.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/yoga-ball-ring" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="tesla-model3-rear-bin">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/tesla-model3-rear-bin.webp" alt="Render of a bin covered in hexagonal holes, with a scooped back face"></div>
+        <div class="card-body">
+          <h3>Tesla Model 3 Rear-Console Bin</h3>
+          <p class="meta"><span class="year">2026</span><span>P2S</span><span>PETG</span><span>Remix · CC BY 4.0</span></p>
+          <p class="desc">A rebuild of a community bin as a 1.8 mm rounded shell with ~460 hex cut-outs:
+          about <em>455 g → 230 g</em> of plastic. The console-side face keeps the original's exact contour.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>Modelled as a signed-distance field and meshed with marching cubes. The bottom edges are 45° teardrops,
+            so nothing needs support. An earlier version split the original into four glue-tab pieces for the 180 mm A1 mini bed.</p>
+            <p>Remix of <a href="https://makerworld.com/en/models/37197-tesla-model-3-trash-bin" rel="noopener">Tesla Model 3 Trash bin</a>
+            by arneltec (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/tesla-model3-rear-bin" rel="noopener">Source &amp; history ↗</a>
+            <a href="https://makerworld.com/en/models/37197-tesla-model-3-trash-bin" rel="noopener">Original ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="two-piece-click-basket">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/two-piece-click-basket.webp" alt="Render of a slotted rectangular basket made of two halves joined in the middle"></div>
+        <div class="card-body">
+          <h3>Two-Piece Click Basket</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PLA</span><span>344 × 176 × 88 mm</span></p>
+          <p class="desc">A draining basket twice the size of the printer bed, printed as two halves that click together
+          with no glue and no extra parts.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>Dovetails lock the walls sideways, and jigsaw knobs keep the floor seam closed. A cantilever latch arm
+            (18 mm, ~0.9% strain) printed flat flexes along its layer lines and stops the halves lifting apart. A small coupon tests the latch first.</p>
+            <p>The wall pattern changed from Voronoi to pointed-top slots after comparing patterns for strength per gram.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/two-piece-click-basket" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="sofa-arm-table">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/sofa-arm-table.webp" alt="Render of a flat tray hinged on top of a U-shaped clip"></div>
+        <div class="card-body">
+          <h3>Sofa Arm Table</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PLA</span><span>Filament-pin hinge</span></p>
+          <p class="desc">A clip that straddles a sofa arm, with a 16 cm tray that sits level on top and flips 270° to
+          hang flat against the outside when not in use.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>The clip's inside top follows the arm's 10° slope, so the tray stays level. The hinge pin is a piece of 1.75 mm filament.
+            A fold sweep in 0.5° steps checks for collisions through the full 270°.</p>
+            <p>The clip was raised 50% to clear the sitter's legs, and a 12 mm test slice checks the fit before the 98 g print.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/sofa-arm-table" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="under-table-basket">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/under-table-basket.webp" alt="Render of an open U-shaped basket with triangle cut-outs in the walls and floor"></div>
+        <div class="card-body">
+          <h3>Under-Table Basket</h3>
+          <p class="meta"><span class="year">2026</span><span>P2S</span><span>PLA</span><span>Stackable · tape-mounted</span></p>
+          <p class="desc">Tapes under a table with no screws. Its flat underside is the taping surface for the next
+          basket, so modules stack downward.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>Printed standing on its open end, so every wall is vertical and no bridge is longer than 10 mm. The tape faces
+            carry Bambu's per-triangle fuzzy-skin paint, written into the 3MF, for grip.</p>
+            <p>Still iterating: the first two prints lost bed adhesion. The fix is a flattened first-layer lip and a 10 mm brim.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/under-table-basket" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="coffee-wall-basket">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/coffee-wall-basket.webp" alt="Render of an open-back wall basket with diamond lattice panels"></div>
+        <div class="card-body">
+          <h3>Coffee Bag Wall Basket</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PLA</span><span>~61 g</span></p>
+          <p class="desc">An open-back basket sized for a 12 oz supermarket coffee bag; the wall is the back.
+          Diamond holes with 45° sides print upright with nothing under them.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>A 45° diagonal layout on the bed sounds bigger but loses width at this depth: 167 vs 176 mm. Four variants
+            (lattice, truss, sparse, rounded) range from 46 to 70 g.</p>
+            <p>Edges are rounded only where rounding doesn't create an overhang; elsewhere they get a 45° chamfer.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/coffee-wall-basket" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="outlet-cover">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/outlet-cover.webp" alt="Exploded render of a thin back plate below a half-cylinder outlet cover"></div>
+        <div class="card-body">
+          <h3>Snap-On Outlet Cover</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PLA</span><span>Decora / GFCI</span></p>
+          <p class="desc">Covers a US outlet with plugs in it. A thin back plate rides on the wall plate's own screws,
+          and the half-cylinder cover clicks onto it with no tools.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>v1 screwed through long tubes and was rejected. v2 splits it into a 3.6 mm plate plus a cover with flex tabs and barbs.
+            The profile is a D shape rather than a true half cylinder, because 33 mm of depth doesn't clear a bent plug.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/outlet-cover" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="faucet-deck-shelf">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/faucet-deck-shelf.webp" alt="Render of two flat perforated shelf pieces with semicircular notches facing each other"></div>
+        <div class="card-body">
+          <h3>Faucet Deck Shelf</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PETG</span><span>Print 2× · ~23 g each</span></p>
+          <p class="desc">Two identical wings straddle a faucet's curved deck plate, turning it into a flat shelf.
+          The walls stand on the sink deck, so the top is level whatever the dome looks like.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>Slots open at the bottom of the walls drain water, and a hex-hole top cut material by ~43%.
+            One symmetric STL serves both sides. PETG because it lives in a wet area.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/faucet-deck-shelf" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="brompton-torch-mount">
+        <div class="shot contain"><img loading="lazy" src="images/3d-prints/brompton-torch-mount.webp" alt="Render of a bracket with a bolt hole and a ribbed bar between two arms"></div>
+        <div class="card-body">
+          <h3>Folding-Bike Torch Mount</h3>
+          <p class="meta"><span class="year">2026</span><span>A1 mini</span><span>PETG</span><span>Fork-crown bolt</span></p>
+          <p class="desc">Moves a bike torch off the handlebar to the fork crown of a Brompton-style bike. A short ribbed bar
+          stands in for the handlebar, so the torch's own strap still wraps and aims it.</p>
+          <details class="notes">
+            <summary>Design notes</summary>
+            <p>v1 cradled the torch; v2 replaced the cradle with a bar, because the torch's own strap is how the beam gets aimed.
+            The ribs stop it creeping on bumps. A teardrop bolt hole lets the part print on its side without support.</p>
+          </details>
+          <div class="links">
+            <a class="primary" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints/designs/brompton-torch-mount" rel="noopener">Source &amp; history ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Approach</h2><span class="rule"></span>
+    </div>
+    <p class="sec-note">
+      The same handful of rules runs through every design.
+    </p>
+    <ul class="protos">
+      <li>
+        <span class="name">Code, not clicks</span>
+        <p>Python with <a href="https://github.com/elalish/manifold" rel="noopener">manifold3d</a> and trimesh. Every dimension is
+        a named parameter, and each script checks its own output: watertight, one body, the size it's meant to be.</p>
+      </li>
+      <li>
+        <span class="name">No supports</span>
+        <p>Overhangs stay at or under 45°, holes in vertical walls are teardrops or pointed at the top, and bridges stay short. Print orientation
+        is chosen first; the shape follows from it.</p>
+      </li>
+      <li>
+        <span class="name">Measured patterns</span>
+        <p>Wall cut-outs default to alternating triangles, chosen from slicer tests comparing triangle, circle, hex, diamond and Voronoi on
+        print time, plastic and stiffness.
+        <a href="https://github.com/vikvic/vikvic.github.io/blob/main/3d-prints/common/hole_pattern_reference.md" rel="noopener">The data ↗</a></p>
+      </li>
+      <li>
+        <span class="name">Test slices first</span>
+        <p>Anything that has to fit something real gets a thin slice to print in minutes, before the hours-long print.</p>
+      </li>
+      <li>
+        <span class="name">Designed in dialogue</span>
+        <p>Built iteratively with Claude (Anthropic). Each README keeps the back-and-forth: what I asked for, what got built,
+        what I rejected and why.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tools</h2><span class="rule"></span>
+    </div>
+    <ul class="protos">
+      <li>
+        <a class="name" href="https://github.com/vikvic/vikvic.github.io/blob/main/3d-prints/common/make_bambu_3mf.py" rel="noopener">make_bambu_3mf.py ↗</a>
+        <p>Wraps an STL as a Bambu Studio project with print settings attached, plus optional per-triangle fuzzy-skin paint,
+        brim and slow first layers. Open it and print, without setting anything up by hand.</p>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/vikvic/vikvic.github.io/blob/main/3d-prints/common/make_bambu_3mf_multi.py" rel="noopener">make_bambu_3mf_multi.py ↗</a>
+        <p>Several STLs as separate objects on one plate, each with its own settings.</p>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/vikvic/vikvic.github.io/tree/main/3d-prints" rel="noopener">Run any design ↗</a>
+        <p><code>pip install -r requirements.txt</code>, then <code>python3 &lt;design&gt;.py</code>. Change the
+        parameters at the top of the file to fit your own furniture.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2011–2026 Victor Chua · Top Down Mania</span>
+    <span><a href="./">← Home</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#">Back to top ↑</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

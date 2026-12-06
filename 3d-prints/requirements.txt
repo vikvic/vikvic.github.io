@@ -1,0 +1,10 @@
+# Libraries the scripts import. Not every design needs every one.
+numpy
+scipy
+manifold3d
+trimesh
+shapely
+scikit-image      # Tesla bin (marching cubes)
+fast_simplification  # Tesla bin (mesh decimation)
+matplotlib        # --preview renders
+cadquery          # butterfly_squeegee_cad.py only (STEP export)
