@@ -14,5 +14,5 @@ desktop.ini
 
 # Working notes — local only, not part of the published site.
 # GitHub Pages would otherwise serve these at /README.md and /DEPLOY.md
-README.md
-DEPLOY.md
+/README.md
+/DEPLOY.md
